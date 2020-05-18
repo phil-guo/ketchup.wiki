@@ -1,9 +1,9 @@
-# Welcome to the ketchup wiki!
+# 欢迎来到 ketchup 微服务框架 wiki!
 
 ketchup 是一个微服务框架，grpc提供服务远程调用，采用consul作为注册中心，采用哈希，轮询，随机作为负载均衡算法。使用redis作为分布式缓存，rabbitmq 作为消息中间件。
 
 ## 如何运行起来
-### Program中：
+### Program中
         public static IHostBuilder CreateHostBuilder(string[] args)
         {
             return Host.CreateDefaultBuilder(args)
@@ -25,7 +25,7 @@ ketchup 是一个微服务框架，grpc提供服务远程调用，采用consul�
                         .UseStartup<Startup>();
                 });
         }
-### Startup中：
+### Startup中
         1.配置config
         public Startup(IConfiguration configuration)
         {
@@ -51,8 +51,7 @@ ketchup 是一个微服务框架，grpc提供服务远程调用，采用consul�
             app.UseRouting();
             app.UseKetchupServer();
         }
-### 配置文件配置
-server.json
+### 服务端server.json配置
     "Server": {
        "Name": "sample",//服务名称
        "Ip": "127.0.0.1",//服务ip
@@ -62,3 +61,8 @@ server.json
       "ConnectionString": "127.0.0.1:8500",//consul 的链接地址
       "IsHealthCheck": true//是否进行健康检查
     }
+### 客户端client.json配置
+   `"Consul": {
+      "ConnectionString": "127.0.0.1:8500",//consul 的链接地址
+      "IsHealthCheck": true//是否进行健康检查
+    }`
