@@ -1,4 +1,4 @@
-# 开始定义一个自己的服务
+# 定义一个自己的服务
 ### 定义自己的proto文件，声明自己的服务接口
      syntax = "proto3";
      package grpc.domain;
