@@ -26,24 +26,24 @@ ketchup 是一个微服务框架，grpc提供服务远程调用，采用consul�
                 });
         }
 ### Startup中：
-        1.配置config
+1.配置config
         public Startup(IConfiguration configuration)
         {
             AppConfig.Configuration = (IConfigurationRoot)configuration;
         }
-        2.添加grpc服务
+2.添加grpc服务
         public void ConfigureServices(IServiceCollection services)
         {
             // Add things to the service collection.
             services.AddGrpc();
         }
-        3.添加autofa 注册服务
+3.添加autofa 注册服务
         public void ConfigureContainer(ContainerBuilder builder)
         {
             // Add things to the Autofac ContainerBuilder.
             builder.AddCoreService().RegisterModules();
         }
-        4.配置中间件
+4.配置中间件
         public void Configure(IApplicationBuilder app)
         {
             // Set up the application for development.
