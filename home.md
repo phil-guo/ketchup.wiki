@@ -3,7 +3,7 @@
 ketchup 是一个微服务框架，grpc提供服务远程调用，采用consul作为注册中心，采用哈希，轮询，随机作为负载均衡算法。使用redis作为分布式缓存，rabbitmq 作为消息中间件。
 
 ## 如何运行起来
-### Program中
+## Program中
         public static IHostBuilder CreateHostBuilder(string[] args)
         {
             return Host.CreateDefaultBuilder(args)
@@ -25,33 +25,33 @@ ketchup 是一个微服务框架，grpc提供服务远程调用，采用consul�
                         .UseStartup<Startup>();
                 });
         }
-### Startup中
-        1.配置config
-        public Startup(IConfiguration configuration)
-        {
+## Startup中
+###  配置config
+          public Startup(IConfiguration configuration)
+          {
             AppConfig.Configuration = (IConfigurationRoot)configuration;
-        }
-        2.添加grpc服务
-        public void ConfigureServices(IServiceCollection services)
-        {
+          }
+### 添加grpc服务
+          public void ConfigureServices(IServiceCollection services)
+          {
             // Add things to the service collection.
             services.AddGrpc();
-        }
-        3.添加autofa 注册服务
-        public void ConfigureContainer(ContainerBuilder builder)
-        {
+          }
+### 添加autofa 注册服务
+          public void ConfigureContainer(ContainerBuilder builder)
+          {
             // Add things to the Autofac ContainerBuilder.
             builder.AddCoreService().RegisterModules();
-        }
-        4.配置中间件
-        public void Configure(IApplicationBuilder app)
-        {
+          }
+### 配置中间件
+          public void Configure(IApplicationBuilder app)
+          {
             // Set up the application for development.
             ServiceLocator.Current = app.ApplicationServices.GetAutofacRoot();
             app.UseRouting();
             app.UseKetchupServer();
-        }
-### 服务端server.json配置
+          }
+## 服务端server.json配置
     "Server": {
        "Name": "sample",//服务名称
        "Ip": "127.0.0.1",//服务ip
@@ -61,7 +61,7 @@ ketchup 是一个微服务框架，grpc提供服务远程调用，采用consul�
       "ConnectionString": "127.0.0.1:8500",//consul 的链接地址
       "IsHealthCheck": true//是否进行健康检查
     }
-### 客户端client.json配置
+## 客户端client.json配置
      "Consul": {
          "ConnectionString": "127.0.0.1:8500",
          "IsHealthCheck": true
