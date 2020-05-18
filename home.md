@@ -4,11 +4,6 @@ ketchup 是一个微服务框架，grpc提供服务远程调用，采用consul�
 
 ## 如何运行起来
 ### Program中：
-
-        public static void Main(string[] args)
-        {
-            CreateHostBuilder(args).Build().Run();
-        }
         public static IHostBuilder CreateHostBuilder(string[] args)
         {
             return Host.CreateDefaultBuilder(args)
