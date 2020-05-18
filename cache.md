@@ -11,3 +11,8 @@
 ## 分布式缓存 redis
 ### 获取ICacheProvider 的 RedisCache实例
     ServiceLocator.GetService<ICacheProvider>(CacheModel.Redis.ToString());
+## 配置文件
+    "Redis": {
+      "IpAddress": "192.168.180.55",//redis地址
+      "Password": "qwe123QWE"//redis密码
+    }
