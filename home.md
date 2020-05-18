@@ -63,6 +63,6 @@ ketchup 是一个微服务框架，grpc提供服务远程调用，采用consul�
     }
 ### 客户端client.json配置
    `"Consul": {
-      "ConnectionString": "127.0.0.1:8500",//consul 的链接地址
-      "IsHealthCheck": true//是否进行健康检查
+      "ConnectionString": "127.0.0.1:8500",
+      "IsHealthCheck": true
     }`
