@@ -32,3 +32,10 @@
             });
         }
     }
+### 注册服务
+在模块中重写MapGrpcService方法
+
+      public override void MapGrpcService(IEndpointRouteBuilder endpointRoute)
+      {
+         endpointRoute.MapGrpcService<HelloService>();
+      }
