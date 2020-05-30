@@ -9,7 +9,7 @@
        "BlackList": "" //黑名单 格式：ip1|ap2|1p3,默认 ""
       }
     }
-### 负载策略
+### 负载策略（服务集群之后才会有作用）
     "Consul": {
         "ConnectionString": "192.168.180.55:8500",
         "IsHealthCheck": true,
