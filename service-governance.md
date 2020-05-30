@@ -15,7 +15,7 @@
         "IsHealthCheck": true,
         "Strategy":"Random" //负载策略 Random（随机算法），Polling（轮询算法）
      }
-### 容错限流超时等配置      
+### 容错、限流、超时、服务降级等配置      
     Service：声明一个服务方法 Name 定义服务名称，规则为：proto文件package+service名称
     HystrixCommand：容错标记
     [Service(Name = "grpc.domain.RpcTest")]
